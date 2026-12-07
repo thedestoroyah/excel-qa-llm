@@ -1,6 +1,6 @@
 # Excel QA: hỏi đáp trên bảng tính bằng LLM
 
-Bài làm Vòng Khu vực, Bảng C (cuộc thi AI 2026). Đầu vào là một thư mục file `.xlsx` và một file `queries.json` chứa câu hỏi bằng ngôn ngữ tự nhiên. Đầu ra là `submission.csv` (`id,answer`), mỗi câu hỏi một dòng.
+Bài làm Vòng Khu vực, Bảng C (cuộc thi National Young Creativity Competition AI 2026, Southern Region). Đầu vào là một thư mục file `.xlsx` và một file `queries.json` chứa câu hỏi bằng ngôn ngữ tự nhiên. Đầu ra là `submission.csv` (`id,answer`), mỗi câu hỏi một dòng.
 
 Câu hỏi có thể bằng tiếng Anh, Việt, Pháp, Hàn, Trung. Câu hỏi thường kèm yêu cầu định dạng như "đúng hai chữ số thập phân", "chỉ trả lời Yes/No".
 
@@ -19,11 +19,11 @@ Mặc định dùng `qwen/qwen3.7-flash` qua OpenRouter, nhưng endpoint nào t�
 
 ## Kết quả đo trong Docker
 
-| Bộ dữ liệu | Đúng | Thời gian | Chi phí |
-|---|---|---|---|
-| Public data 2 (30 câu, có vi/fr/ko/zh) | 30/30 | khoảng 80 s | khoảng 0.001 USD/câu |
-| Public data 1 (20 câu) | 19/20 | khoảng 50 s | khoảng 0.0014 USD/câu |
-| Bộ độ bền tự tạo (4 file layout lạ) | 4/4 | | |
+| Bộ dữ liệu                              | Đúng | Thời gian   | Chi phí                |
+| ------------------------------------------ | ------ | ------------ | ----------------------- |
+| Public data 2 (30 câu, có vi/fr/ko/zh)   | 30/30  | khoảng 80 s | khoảng 0.001 USD/câu  |
+| Public data 1 (20 câu)                    | 19/20  | khoảng 50 s | khoảng 0.0014 USD/câu |
+| Bộ độ bền tự tạo (4 file layout lạ) | 4/4    |              |                         |
 
 RAM đỉnh khoảng 355 MB.
 
