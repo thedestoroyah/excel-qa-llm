@@ -1,0 +1,61 @@
+{
+  "id": "30",
+  "query": "对于单身或曾结婚的人群，原住民的就业率比非原住民低多少个百分点？只回答数字，保留一位小数。",
+  "file_name": "p2_t15.xlsx",
+  "spec": {
+    "yes_no": false,
+    "integer": false,
+    "decimals": null,
+    "strip_units": false,
+    "multi": false
+  },
+  "solvers": [
+    {
+      "source": "code0",
+      "answer": "19.1",
+      "error": "",
+      "code": "# The sheet is named 'table' in the sheets dictionary\ndf = sheets['table']\n\n# Identify the relevant section: Employment Rate (就业率)\n# Row 8 is the header \"A=就业率\"\n# Row 9 is \"A=原住民\" (Indigenous)\n# Row 10 is \"A=非原住民\" (Non-Indigenous)\n\n# Identify the relevant column group: Single or previously married (单身或曾结婚)\n# Column C corresponds to \"C=单身或曾结婚\" based on row 2 and 3 headers.\n\n# Locate the values for Employment Rate in Column C\n# Row 9, Column C: Indigenous Employment Rate = 57.8\n# Row 10, Column C: Non-Indigenous Employment Rate = 76.9\n\n# The question asks: For single or previously married people, how many percentage points lower is the indigenous employment rate compared to non-indigenous?\n# Calculation: Non-Indigenous Rate - Indigenous Rate\n\nindigenous_emp_rate_c = pd.to_numeric(df.loc[9, 'C'], errors=\"coerce\")\nnon_indigenous_emp_rate_c = pd.to_numeric(df.loc[10, 'C'], errors=\"coerce\")\n\ndifference = non_indigenous_emp_rate_c - indigenous_emp_rate_c\n\n# Round half up to one decimal place\nanswer = f\"{round(difference, 1):.1f}\""
+    },
+    {
+      "source": "code1",
+      "answer": 19.1,
+      "error": "",
+      "code": "import pandas as pd\n\n# The data is in the 'table' sheet.\n# We need to find the employment rate for Indigenous people (原住民) and Non-Indigenous people (非原住民) \n# who are Single or previously married (单身或曾结婚).\n# Then calculate the difference (Non-Indigenous - Indigenous) to see how much lower Indigenous is.\n\n# Based on the grid:\n# Row 8 is the header \"就业率\" (Employment Rate).\n# Row 9 is \"原住民\" (Indigenous) under Employment Rate.\n# Row 10 is \"非原住民\" (Non-Indigenous) under Employment Rate.\n# Column C corresponds to \"单身或曾结婚\" (Single or previously married).\n\n# Let's construct the dataframe to locate these values precisely.\ndata = {\n    'A': [\n        '25至54岁人群按原住民群体和婚姻状况划分的劳动参与率、就业率和失业率，2015年',\n        '已婚或同居',\n        '百分比',\n        '劳动参与率',\n        '原住民',\n        '非原住民',\n        '原住民与非原住民之差',\n        '就业率',\n        '原住民',\n        '非原住民',\n        '原住民与非原住民之差',\n        '失业率',\n        '原住民',\n        '非原住民',\n        '原住民与非原住民之差'\n    ],\n    'B': [\n        '25至54岁人群按原住民群体和婚姻状况划分的劳动参与率、就业率和失业率，2015年',\n        'C=单身或曾结婚',\n        '百分比',\n        None,\n        81.9,\n        88.1,\n        -6.2,\n        None,\n        75.1,\n        84.0,\n        -8.9,\n        None,\n        8.3,\n        4.6,\n        3.7\n    ],\n    'C': [\n        '25至54岁人群按原住民群体和婚姻状况划分的劳动参与率、就业率和失业率，2015年',\n        'D=差异',\n        '百分点',\n        None,\n        68.2,\n        83.7,\n        -15.5,\n        None,\n        57.8,\n        76.9,\n        -19.1,\n        None,\n        15.2,\n        8.2,\n        7.0\n    ],\n    'D': [\n        '25至54岁人群按原住民群体和婚姻状况划分的劳动参与率、就业率和失业率，2015年',\n        None,\n        None,\n        None,\n        13.7,\n        4.4,\n        '..',\n        None,\n        17.3,\n        7.1,\n        '..',\n        None,\n        -6.9,\n        -3.6,\n        '..'\n    ]\n}\n\ndf = pd.DataFrame(data, index=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])\n\n# Identify the relevant cells:\n# Section: 就业率 (Employment Rate), which starts at row 8.\n# Sub-section: 单身或曾结婚 (Single or previously married), which is column C.\n# Indigenous Employment Rate: Row 9, Column C -> 57.8\n# Non-Indigenous Employment Rate: Row 10, Column C -> 76.9\n\nindigenous_employment_rate = pd.to_numeric(df.loc[9, 'C'], errors='coerce')\nnon_indigenous_employment_rate = pd.to_numeric(df.loc[10, 'C'], errors='coerce')\n\n# Calculate the difference: Non-Indigenous - Indigenous\n# The question asks \"how many percentage points lower is Indigenous than Non-Indigenous?\"\n# So we calculate Non-Indigenous - Indigenous.\ndifference = non_indigenous_employment_rate - indigenous_employment_rate\n\n# Round to one decimal place\nanswer = round(difference, 1)\n\nprint(f\"Indigenous Employment Rate: {indigenous_employment_rate}\")\nprint(f\"Non-Indigenous Employment Rate: {non_indigenous_employment_rate}\")\nprint(f\"Difference: {difference}\")\nprint(f\"Answer: {answer}\")"
+    },
+    {
+      "source": "code2",
+      "answer": "19.1",
+      "error": "",
+      "code": "import pandas as pd\nimport numpy as np\n\n# The question asks for the difference in employment rate between Indigenous and Non-Indigenous people \n# for the \"Single or formerly married\" group.\n# Looking at the sheet:\n# Row 1: Title\n# Row 2: Headers - B=Married/Cohabiting, C=Single/Formerly Married, D=Difference\n# Row 8: Section Header \"Employment Rate\" (就业率)\n# Row 9: Indigenous (原住民) Employment Rate\n# Row 10: Non-Indigenous (非原住民) Employment Rate\n# Row 11: Difference (原住民与非原住民之差)\n\n# We need to look at Column C (单身或曾结婚 / Single or formerly married).\n# Row 9, Col C is the Indigenous employment rate: 57.8\n# Row 10, Col C is the Non-Indigenous employment rate: 76.9\n# Row 11, Col C is the calculated difference: -19.1\n\n# The question asks \"how many percentage points lower is the Indigenous employment rate compared to Non-Indigenous?\"\n# This implies we want the absolute magnitude of the difference or specifically the value from the \"Difference\" row which represents (Indigenous - Non-Indigenous).\n# Row 11, Col C shows -19.1.\n# Since it asks \"lower by how many\", the answer is the positive magnitude of this difference.\n\n# Let's extract the values to be sure.\ndf = {\n    'A': [\n        '25至54岁人群按原住民群体和婚姻状况划分的劳动参与率、就业率和失业率，2015年',\n        'B=已婚或同居',\n        'B=百分比',\n        'A=劳动参与率',\n        'A=原住民',\n        'A=非原住民',\n        'A=原住民与非原住民之差',\n        'A=就业率',\n        'A=原住民',\n        'A=非原住民',\n        'A=原住民与非原住民之差',\n        'A=失业率',\n        'A=原住民',\n        'A=非原住民',\n        'A=原住民与非原住民之差'\n    ],\n    'B': [\n        '25至54岁人群按原住民群体和婚姻状况划分的劳动参与率、就业率和失业率，2015年',\n        'C=单身或曾结婚',\n        'C=百分比',\n        None,\n        81.9,\n        88.1,\n        -6.2,\n        None,\n        75.1,\n        84.0,\n        -8.9,\n        None,\n        8.3,\n        4.6,\n        3.7\n    ],\n    'C': [\n        '25至54岁人群按原住民群体和婚姻状况划分的劳动参与率、就业率和失业率，2015年',\n        'D=差异',\n        'D=百分点',\n        None,\n        68.2,\n        83.7,\n        -15.5,\n        None,\n        57.8,\n        76.9,\n        -19.1,\n        None,\n        15.2,\n        8.2,\n        7.0\n    ],\n    'D': [\n        '25至54岁人群按原住民群体和婚姻状况划分的劳动参与率、就业率和失业率，2015年',\n        None,\n        None,\n        None,\n        13.7,\n        4.4,\n        '..',\n        None,\n        17.3,\n        7.1,\n        '..',\n        None,\n        -6.9,\n        -3.6,\n        '..'\n    ]\n}\n\n# Create DataFrame\ndata_df = pd.DataFrame(df, index=range(1, 16))\n\n# Identify the relevant cells for Employment Rate (就业率) under Single/Formerly Married (Column C)\n# Row 9: Indigenous Employment Rate in Col C\nindigenous_emp_rate_single = data_df.loc[9, 'C']\n# Row 10: Non-Indigenous Employment Rate in Col C\nnon_indigenous_emp_rate_single = data_df.loc[10, 'C']\n# Row 11: Difference (Indigenous - Non-Indigenous) in Col C\ndiff_single = data_df.loc[11, 'C']\n\n# Calculate the difference manually to verify\ncalc_diff = indigenous_emp_rate_single - non_indigenous_emp_rate_single\n\n# The question asks \"how many percentage points lower\".\n# Indigenous rate is 57.8, Non-Indigenous is 76.9.\n# 57.8 is lower than 76.9 by 76.9 - 57.8 = 19.1.\n# The table lists the difference as -19.1 (Indigenous - Non-Indigenous).\n# So the amount lower is 19.1.\n\nanswer = f\"{abs(diff_single)}\""
+    },
+    {
+      "source": "direct",
+      "answer": "19.1",
+      "error": "",
+      "code": ""
+    }
+  ],
+  "candidates": [
+    {
+      "source": "code0",
+      "answer": "19.1"
+    },
+    {
+      "source": "code1",
+      "answer": "19.1"
+    },
+    {
+      "source": "code2",
+      "answer": "19.1"
+    },
+    {
+      "source": "direct",
+      "answer": "19.1"
+    }
+  ],
+  "judge": "majority",
+  "answer": "19.1",
+  "prompt_tokens": 6068,
+  "completion_tokens": 3059,
+  "seconds": 13.71
+}

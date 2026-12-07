@@ -1,0 +1,55 @@
+{
+  "id": "19",
+  "query": "Using the annual rows of the index series (rows labelled with a year, not with a quarter), in how many years was the output per job of 'Rubber, plastics & non-metallic minerals' strictly higher than that of 'Chemicals, Pharmaceuticals'? Answer with only the integer.",
+  "file_name": "p2_t08.xlsx",
+  "spec": {
+    "yes_no": false,
+    "integer": true,
+    "decimals": null,
+    "strip_units": false,
+    "multi": false
+  },
+  "solvers": [
+    {
+      "source": "code0",
+      "answer": "33",
+      "error": "",
+      "code": "import pandas as pd\nimport numpy as np\n\n# Load the sheet\ndf = sheets['Table 2']\n\n# Identify annual rows\n# Based on the grid, Column B contains the labels like '1979', '1980', etc. for annual data.\n# We filter for rows where Column B is a numeric value representing a year.\n\nannual_rows = []\nfor idx in df.index:\n    b_val = df.loc[idx, 'B']\n    # Check if B is a number (int or float) and looks like a year\n    if isinstance(b_val, (int, float)) and not np.isnan(b_val):\n        # Ensure it's within a reasonable year range (e.g., 1970-2030)\n        if 1970 <= b_val <= 2030:\n            annual_rows.append(idx)\n\ncount = 0\nyears_list = []\n\nfor idx in annual_rows:\n    try:\n        f_val = pd.to_numeric(df.loc[idx, 'F'], errors='coerce')\n        g_val = pd.to_numeric(df.loc[idx, 'G'], errors='coerce')\n        \n        # Check if both values are valid numbers\n        if pd.notna(f_val) and pd.notna(g_val):\n            if g_val > f_val:\n                count += 1\n                years_list.append(int(df.loc[idx, 'B']))\n    except Exception as e:\n        continue\n\nanswer = str(count)"
+    },
+    {
+      "source": "code1",
+      "answer": 33,
+      "error": "",
+      "code": "import pandas as pd\nimport numpy as np\n\n# Assuming 'sheets' is available as described\ndf = sheets['Table 2']\n\n# Identify rows that represent annual data.\n# Based on the sample, annual rows have a year in Column B (e.g., '1979', '1980').\n# Quarterly rows might have 'Q1', 'Q2', etc., or be empty/different.\n# Let's filter rows where Column B is a string containing a 4-digit year starting with 19 or 20.\n\n# First, ensure Column B is treated as object/string to parse\ncol_b = df['B'].astype(str)\n\n# Define a mask for annual years\n# We look for strings that match a 4-digit year format\nannual_mask = col_b.str.match(r'^19\\d{2}$') | col_b.str.match(r'^20\\d{2}$')\n\n# Get the subset of data for annual years\ndf_annual = df[annual_mask]\n\n# Extract values for Chemicals (Col F) and Rubber (Col G)\n# Use pd.to_numeric with errors='coerce' to handle any non-numeric entries safely\nval_f = pd.to_numeric(df_annual['F'], errors='coerce')\nval_g = pd.to_numeric(df_annual['G'], errors='coerce')\n\n# Compare: strictly higher\n# Drop NaN values if any occur during comparison to avoid invalid comparisons\ncomparison = val_g > val_f\n\n# Count the number of True values\ncount_years = comparison.sum()\n\nanswer = int(count_years)"
+    },
+    {
+      "source": "code2",
+      "answer": 33,
+      "error": "",
+      "code": "import pandas as pd\nimport numpy as np\n\n# Assuming 'sheets' is available as described\ndf = sheets['Table 2']\n\n# Identify rows that correspond to annual index series\n# These are rows where Column B contains a 4-digit year string\n# We filter for rows where the value in column 'B' is a valid year (string starting with 1 or 2 followed by 3 digits, or just int/float representing year)\n# Based on the grid, 'B' column has values like '1979', '1980', etc.\n\n# Create a mask for annual rows\n# We check if the value in column B is numeric (int or float) or a string that looks like a year\n# In the provided text, B column values for years are strings like '1979'.\n# Let's convert column B to numeric, coercing errors to NaN.\n# Then select rows where the result is not NaN and is roughly between 1900 and 2100.\n\nb_numeric = pd.to_numeric(df['B'], errors='coerce')\nannual_mask = b_numeric.between(1900, 2100)\n\n# Extract the relevant columns for comparison\n# 'Rubber, plastics & non-metallic minerals' is Column G\n# 'Chemicals, Pharmaceuticals' is Column F\ncol_g = df.loc[annual_mask, 'G']\ncol_f = df.loc[annual_mask, 'F']\n\n# Convert to numeric to ensure comparison works (in case they are stored as strings)\nval_g = pd.to_numeric(col_g, errors='coerce')\nval_f = pd.to_numeric(col_f, errors='coerce')\n\n# Compare strictly higher\ncomparison = val_g > val_f\n\n# Count the number of True values\ncount_years = comparison.sum()\n\nanswer = int(count_years)"
+    },
+    {
+      "source": "direct",
+      "error": "TimeoutError('question deadline reached')"
+    }
+  ],
+  "candidates": [
+    {
+      "source": "code0",
+      "answer": "33"
+    },
+    {
+      "source": "code1",
+      "answer": "33"
+    },
+    {
+      "source": "code2",
+      "answer": "33"
+    }
+  ],
+  "judge": "majority",
+  "answer": "33",
+  "prompt_tokens": 15725,
+  "completion_tokens": 6336,
+  "seconds": 90.0
+}

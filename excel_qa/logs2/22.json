@@ -1,0 +1,61 @@
+{
+  "id": "22",
+  "query": "In Fiscal2014, what was the combined Total segment revenue of all the segments reported in this workbook, in millions of dollars? Answer with only the integer, without commas or units.",
+  "file_name": "p2_t09.xlsx",
+  "spec": {
+    "yes_no": false,
+    "integer": true,
+    "decimals": null,
+    "strip_units": true,
+    "multi": false
+  },
+  "solvers": [
+    {
+      "source": "code0",
+      "answer": "4084",
+      "error": "",
+      "code": "import pandas as pd\nimport numpy as np\n\n# Load sheets\ndf_table_0 = sheets['table_0']\ndf_table_1 = sheets['table_1']\n\n# Extract Total segment revenue for Fiscal2014 from table_0\n# Row 4, Column B\nval_table_0_str = df_table_0.loc[4, 'B']\n# Clean the string: remove '$', ',', and convert to float/int\nval_table_0 = int(val_table_0_str.replace('$', '').replace(',', ''))\n\n# Extract Total segment revenue for Fiscal2014 from table_1\n# Row 4, Column B\nval_table_1_str = df_table_1.loc[4, 'B']\nval_table_1 = int(val_table_1_str.replace('$', '').replace(',', ''))\n\n# Calculate combined total\ncombined_revenue = val_table_0 + val_table_1\n\nanswer = str(combined_revenue)"
+    },
+    {
+      "source": "code1",
+      "answer": 4084,
+      "error": "",
+      "code": "import pandas as pd\n\n# Load the sheets\ndf_table_0 = sheets['table_0']\ndf_table_1 = sheets['table_1']\n\n# Extract Total segment revenue for Fiscal2014 from table_0\n# Row 4, Column B\nval_table_0_str = df_table_0.loc[4, 'B']\n# Clean the string: remove '$', ',', and convert to numeric\nval_table_0 = pd.to_numeric(val_table_0_str.replace('$', '').replace(',', ''), errors='coerce')\n\n# Extract Total segment revenue for Fiscal2014 from table_1\n# Row 4, Column B\nval_table_1_str = df_table_1.loc[4, 'B']\n# Clean the string: remove '$', ',', and convert to numeric\nval_table_1 = pd.to_numeric(val_table_1_str.replace('$', '').replace(',', ''), errors='coerce')\n\n# Calculate the combined total\ncombined_revenue = val_table_0 + val_table_1\n\n# Assign the final answer as an integer\nanswer = int(round(combined_revenue))"
+    },
+    {
+      "source": "code2",
+      "answer": "4084",
+      "error": "",
+      "code": "import pandas as pd\n\n# Load the sheets (simulated based on the provided grid)\n# table_0\ndata_t0 = {\n    'A': ['(Dollars in millions)', 'Product revenue', 'Service and other revenue', 'Total segment revenue', '% of total revenue', 'Segment operating income', '% of related revenue'],\n    'B': [None, '$851', '1,402', '$2,253', '50%', '$843', '37%'],\n    'C': [None, '$849', '1,208', '$2,057', '49%', '$800', '39%'],\n    'D': [None, '$811', '968', '$1,779', '47%', '$712', '40%'],\n    'E': [None, None, None, '10%', None, '5%', None],\n    'F': [None, None, None, '16%', None, '13%', None]\n}\ndf_t0 = pd.DataFrame(data_t0, index=range(1, 8))\n\n# table_1\ndata_t1 = {\n    'A': ['(Dollars in millions)', 'Product revenue', 'Service and other revenue', 'Total segment revenue', '% of total revenue', 'Segment operating income', '% of related revenue'],\n    'B': [None, '$309', '1,522', '$1,831', '41%', '$1,139', '62%'],\n    'C': [None, '$324', '1,384', '$1,708', '41%', '$1,035', '61%'],\n    'D': [None, '$334', '1,307', '$1,641', '43%', '$965', '59%'],\n    'E': [None, None, None, '7%', None, '10%', None],\n    'F': [None, None, None, '4%', None, '7%', None]\n}\ndf_t1 = pd.DataFrame(data_t1, index=range(1, 8))\n\n# Extract Total segment revenue for Fiscal2014 (Column B) from table_0\n# Row 4 corresponds to \"Total segment revenue\"\nt0_rev_str = df_t0.loc[4, 'B']\n# Remove '$' and commas, convert to float/int\nt0_rev = int(t0_rev_str.replace('$', '').replace(',', ''))\n\n# Extract Total segment revenue for Fiscal2014 (Column B) from table_1\n# Row 4 corresponds to \"Total segment revenue\"\nt1_rev_str = df_t1.loc[4, 'B']\nt1_rev = int(t1_rev_str.replace('$', '').replace(',', ''))\n\n# Calculate combined total\ncombined_revenue = t0_rev + t1_rev\n\nanswer = str(combined_revenue)"
+    },
+    {
+      "source": "direct",
+      "answer": "4084",
+      "error": "",
+      "code": ""
+    }
+  ],
+  "candidates": [
+    {
+      "source": "code0",
+      "answer": "4084"
+    },
+    {
+      "source": "code1",
+      "answer": "4084"
+    },
+    {
+      "source": "code2",
+      "answer": "4084"
+    },
+    {
+      "source": "direct",
+      "answer": "4084"
+    }
+  ],
+  "judge": "majority",
+  "answer": "4084",
+  "prompt_tokens": 7617,
+  "completion_tokens": 2359,
+  "seconds": 11.45
+}

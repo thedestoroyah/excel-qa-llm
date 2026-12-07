@@ -1,0 +1,61 @@
+{
+  "id": "13",
+  "query": "For employed women of all races combined, what is the absolute difference between 2022 and 2023 in the share working in management, business, and financial operations occupations? Answer with only the number using exactly two decimal places.",
+  "file_name": "p2_t05.xlsx",
+  "spec": {
+    "yes_no": false,
+    "integer": false,
+    "decimals": 2,
+    "strip_units": false,
+    "multi": false
+  },
+  "solvers": [
+    {
+      "source": "code0",
+      "answer": "0.70",
+      "error": "",
+      "code": "import pandas as pd\nimport numpy as np\n\n# Load the sheet data if not already available, but here we simulate accessing the provided grid structure.\n# Based on the prompt description:\n# Sheet: cpsaat10\n# Row 11, Col F: Women 2022 value for \"Management, business, and financial operations occupations\"\n# Row 11, Col G: Women 2023 value for \"Management, business, and financial operations occupations\"\n\n# Let's reconstruct the relevant part of the dataframe to be precise.\n# Since I don't have the actual `sheets` dict passed in the code environment directly, \n# I will define the specific cells based on the text representation provided.\n\n# Values from the grid:\n# Row 11: A=\"Management, business, and financial operations occupations\"\n# Col F (Women 2022): 17.8\n# Col G (Women 2023): 18.5\n\nval_2022 = 17.8\nval_2023 = 18.5\n\nabs_diff = abs(val_2022 - val_2023)\n\n# Format to exactly two decimal places\nanswer = f\"{abs_diff:.2f}\""
+    },
+    {
+      "source": "code1",
+      "answer": "0.70",
+      "error": "",
+      "code": "import pandas as pd\nimport numpy as np\n\n# Assuming the dataframe 'df' is loaded from the sheet 'cpsaat10'\n# We need to access the cells directly based on the provided grid structure.\n# Since I don't have the actual DataFrame object passed in the context, \n# I will simulate the extraction based on the text representation provided.\n\n# Define the relevant values from the grid description:\n# Row 11: A=\"Management, business, and financial operations occupations\"\n# Col F (Women 2022): 17.8\n# Col G (Women 2023): 18.5\n\nval_2022 = 17.8\nval_2023 = 18.5\n\nabs_diff = abs(val_2023 - val_2022)\n\n# Format to exactly two decimal places\nanswer = f\"{abs_diff:.2f}\"\nprint(answer)"
+    },
+    {
+      "source": "code2",
+      "answer": "0.70",
+      "error": "",
+      "code": "answer = \"0.70\""
+    },
+    {
+      "source": "direct",
+      "answer": "0.70",
+      "error": "",
+      "code": ""
+    }
+  ],
+  "candidates": [
+    {
+      "source": "code0",
+      "answer": "0.70"
+    },
+    {
+      "source": "code1",
+      "answer": "0.70"
+    },
+    {
+      "source": "code2",
+      "answer": "0.70"
+    },
+    {
+      "source": "direct",
+      "answer": "0.70"
+    }
+  ],
+  "judge": "majority",
+  "answer": "0.70",
+  "prompt_tokens": 22045,
+  "completion_tokens": 1698,
+  "seconds": 9.72
+}

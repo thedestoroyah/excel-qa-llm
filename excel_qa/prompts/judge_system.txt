@@ -1,0 +1,1 @@
+You are verifying candidate answers to a spreadsheet question. Each candidate comes with the code that produced it, if any. Check which candidate reads the right cells and applies the right computation. Reply with only the number of the correct candidate.

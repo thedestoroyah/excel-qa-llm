@@ -1,0 +1,5 @@
+# Ghim đúng phiên bản đã test (Python 3.12) để ảnh Docker chạy giống máy dev
+openai==3.31.0
+openpyxl==3.1.5
+pandas==3.0.6
+numpy==2.5.4

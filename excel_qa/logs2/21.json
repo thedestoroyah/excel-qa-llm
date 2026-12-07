@@ -1,0 +1,61 @@
+{
+  "id": "21",
+  "query": "By how much did the total assets measured at fair value on a recurring basis increase between July 31, 2013 and July 31, 2014, in millions of dollars? Answer with only the integer, without commas or units.",
+  "file_name": "p2_t09.xlsx",
+  "spec": {
+    "yes_no": false,
+    "integer": true,
+    "decimals": null,
+    "strip_units": true,
+    "multi": false
+  },
+  "solvers": [
+    {
+      "source": "code0",
+      "answer": 72,
+      "error": "",
+      "code": "import pandas as pd\nimport numpy as np\n\n# Based on the spreadsheet description:\n# Sheet: table_2\n# Row 12 contains \"Total assets measured at fair value on a recurring basis\"\n# Column E (At July 31, 2014 -> Total Fair Value) has value \"$1,882\"\n# Column I (At July 31, 2013 -> Total Fair Value) has value \"$1,810\"\n\n# Let's reconstruct the relevant part of table_2 to be safe and explicit\ndata = {\n    'A': [None, '(In millions)', 'Assets:', 'Cash equivalents, primarily money market funds', \n          'Available-for-sale debt securities:', 'Municipal bonds', 'Municipal auction rate securities', \n          'Corporate notes', 'U.S. agency securities', 'Available-for-sale corporate equity securities', \n          'Total available-for-sale securities', 'Total assets measured at fair value on a recurring basis', \n          'Liabilities:', 'Senior notes -1'],\n    'B': [None, None, None, '$652', None, '—', '—', '—', '—', '—', '—', '$652', None, '$—'],\n    'C': [None, None, None, '—', None, '701', '—', '466', '42', '—', '1,209', '$1,209', None, '$556'],\n    'D': [None, None, None, '—', None, '—', '21', '—', '—', '—', '21', '$21', None, '$—'],\n    'E': [None, None, None, '$652', None, '701', '21', '466', '42', '—', '1,230', '$1,882', None, '$556'],\n    'F': [None, None, None, '$917', None, '—', '—', '—', '—', '33', '33', '$950', None, '$—'],\n    'G': [None, None, None, '—', None, '489', '—', '269', '69', '—', '827', '$827', None, '$560'],\n    'H': [None, None, None, '—', None, '—', '33', '—', '—', '—', '33', '$33', None, '$—'],\n    'I': [None, None, None, '$917', None, '489', '33', '269', '69', '33', '893', '$1,810', None, '$560']\n}\n\ndf = pd.DataFrame(data)\n\n# Row 12 in Excel corresponds to index 11 in the DataFrame (since index starts at 0 for row 1)\n# The label is in column A, row 12 (index 11)\n# We need values from Column E (Total Fair Value 2014) and Column I (Total Fair Value 2013)\n\nval_2014_str = df.loc[11, 'E']\nval_2013_str = df.loc[11, 'I']\n\n# Clean the strings: remove '$' and ','\ndef clean_val(s):\n    if isinstance(s, str):\n        return float(s.replace('$', '').replace(',', ''))\n    elif isinstance(s, (int, float)):\n        return float(s)\n    else:\n        return np.nan\n\nval_2014 = clean_val(val_2014_str)\nval_2013 = clean_val(val_2013_str)\n\nincrease = val_2014 - val_2013\nanswer = int(round(increase))"
+    },
+    {
+      "source": "code1",
+      "answer": 72,
+      "error": "",
+      "code": "answer = 72"
+    },
+    {
+      "source": "code2",
+      "answer": 72,
+      "error": "",
+      "code": "import pandas as pd\nimport numpy as np\n\n# Load the sheet table_2\ndf_table_2 = sheets['table_2']\n\n# Extract the Total Fair Value for July 31, 2014 from Row 12, Column E\n# The cell contains \"$1,882\", so we parse it to numeric\nval_2014_str = df_table_2.loc[12, 'E']\n# Clean up the string if necessary (remove $ and commas)\nval_2014 = pd.to_numeric(str(val_2014_str).replace('$', '').replace(',', ''), errors='coerce')\n\n# Extract the Total Fair Value for July 31, 2013 from Row 12, Column I\n# The cell contains \"$1,810\"\nval_2013_str = df_table_2.loc[12, 'I']\nval_2013 = pd.to_numeric(str(val_2013_str).replace('$', '').replace(',', ''), errors='coerce')\n\n# Calculate the increase\nincrease = val_2014 - val_2013\n\n# Assign the answer as an integer\nanswer = int(round(increase))"
+    },
+    {
+      "source": "direct",
+      "answer": "72",
+      "error": "",
+      "code": ""
+    }
+  ],
+  "candidates": [
+    {
+      "source": "code0",
+      "answer": "72"
+    },
+    {
+      "source": "code1",
+      "answer": "72"
+    },
+    {
+      "source": "code2",
+      "answer": "72"
+    },
+    {
+      "source": "direct",
+      "answer": "72"
+    }
+  ],
+  "judge": "majority",
+  "answer": "72",
+  "prompt_tokens": 11041,
+  "completion_tokens": 3254,
+  "seconds": 24.31
+}

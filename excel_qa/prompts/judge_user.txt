@@ -1,0 +1,8 @@
+SPREADSHEET
+$grid
+
+QUESTION
+$query
+
+CANDIDATES
+$candidates

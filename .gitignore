@@ -1,0 +1,14 @@
+.env
+.venv/
+cache/
+logs/
+dist/
+__pycache__/
+*.pyc
+submission.csv
+robust_submission.csv
+robustness_set/
+*.zip
+*.pdf
+.superpowers/
+.ua/
